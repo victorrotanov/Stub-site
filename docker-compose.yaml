@@ -1,7 +1,15 @@
 services:
- nginx:
-  image: nginx:latest
-  ports:
-   - 8050:80
-  volumes:
-   - ./:/usr/share/nginx/html
+  nginx:
+    image: nginx:latest
+    container_name: stub-site-nginx-1
+    ports:
+      - "8050:80"
+    volumes:
+      - ./:/usr/share/nginx/html
+    networks:
+      - npm_network
+
+networks:
+  npm_network:
+    external: true
+    name: npm_default
